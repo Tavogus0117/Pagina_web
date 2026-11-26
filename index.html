@@ -23,11 +23,12 @@
                 <a href="#" class="nav-tab" data-page="red-historica" onclick="cambiarPagina('red-historica'); return false;">Red de relaciones</a>
                 <a href="#" class="nav-tab" data-page="audiovisual" onclick="cambiarPagina('audiovisual'); return false;">Video</a>
                 <a href="#" class="nav-tab" data-page="recurso-interactivo" onclick="cambiarPagina('recurso-interactivo'); return false;">Explorador</a>
+                <a href="#" class="nav-tab" data-page="cuestionario" onclick="cambiarPagina('cuestionario'); return false;">Cuestionario</a>
                 <a href="#" class="nav-tab" data-page="conclusiones" onclick="cambiarPagina('conclusiones'); return false;">Conclusiones</a>
             </nav>
         </div>
         <div class="nav-right">
-            <span class="page-indicator" id="pageIndicator">PÁGINA 1 DE 6</span>
+            <span class="page-indicator" id="pageIndicator">PÁGINA 1 DE 7</span>
         </div>
     </header>
 
@@ -109,14 +110,6 @@
                         Sin embargo, al mismo tiempo que los gobiernos intentaban estabilizar el mapa político desde arriba, Europa experimentaba una acelerada transformación desde abajo. La expansión de la Revolución Industrial desde Gran Bretaña hacia el continente modificó las formas de producir, aceleró el crecimiento de las ciudades, consolidó el poder económico de la burguesía y dio origen a una numerosa clase obrera urbana que vivía en condiciones de extrema precariedad.
                     </p>
 
-                    <h3 class="context-subtitle">El problema estudiado</h3>
-                    <p>
-                        El problema central de este periodo radica en la profunda contradicción entre el orden diplomático impuesto en Viena y las nuevas fuerzas sociales, económicas y culturales del siglo XIX. Por un lado, las fronteras trazadas por las monarquías ignoraron la identidad lingüística, histórica y cultural de millones de habitantes, dejando divididos a pueblos como el alemán y el italiano, o sometidos bajo imperios multinacionales como el austriaco, el ruso y el otomano. Por otro lado, el avance desregulado de la industrialización generó una aguda cuestión social marcada por jornadas laborales extenuantes, bajos salarios y ausencia de derechos para los trabajadores.
-                    </p>
-                    <p>
-                        Frente a esta doble crisis surgieron tres grandes respuestas que definieron la época: las utopías sociales, impulsadas por pensadores como Saint-Simon, Charles Fourier y Robert Owen, quienes propusieron comunidades cooperativas y una organización más justa del trabajo; el Romanticismo, que reaccionó contra el racionalismo frío y la mecanización exaltando la libertad creadora, las emociones y el valor de las tradiciones populares; y el Nacionalismo, que convirtió la identidad cultural de cada pueblo en una exigencia política de soberanía y autodeterminación. La convergencia de estas corrientes alimentó las oleadas revolucionarias de 1820, 1830 y 1848, poniendo en jaque definitivo el sistema de la Restauración.
-                    </p>
-
                     <p class="context-cta-line">
                         Haz clic en cualquiera de los 4 cuadros para explorar el desarrollo completo de cada eje:
                     </p>
@@ -186,7 +179,7 @@
             <article class="topic-full-article" id="topicFullContainer"></article>
         </section>
 
-        <!-- 3. RED INTERACTIVA DE RELACIONES HISTÓRICAS (DISEÑO EDITORIAL DE 4 COLUMNAS CAUSALES) -->
+        <!-- 3. RED INTERACTIVA DE RELACIONES HISTÓRICAS -->
         <section id="red-historica" class="page-view section-container wide-page">
             <div class="section-header">
                 <h2>Red interactiva de relaciones históricas</h2>
@@ -198,7 +191,6 @@
             <!-- TABLERO RELACIONAL EN 4 COLUMNAS -->
             <div class="causal-board" id="networkCanvas">
                 <svg class="causal-svg" id="networkLines"></svg>
-
                 <div class="causal-columns" id="nodesContainer"></div>
             </div>
 
@@ -297,7 +289,7 @@
                     </div>
                 </div>
 
-               
+                <!-- UTOPÍAS SOCIALES -->
                 <div class="yt-topic-block">
                     <div class="yt-topic-header">
                         <h3>Utopías Sociales</h3>
@@ -324,7 +316,7 @@
                     </div>
                 </div>
 
-               
+                <!-- ROMANTICISMO Y NACIONALISMO -->
                 <div class="yt-topic-block">
                     <div class="yt-topic-header">
                         <h3>Romanticismo y Nacionalismo</h3>
@@ -353,7 +345,7 @@
             </div>
         </section>
 
-        <!-- RECURSO INTERACTIVO ADICIONAL (LÍNEA DE TIEMPO CLARA Y COMPARADOR DE CORRIENTES) -->
+        <!-- 5. RECURSO INTERACTIVO ADICIONAL -->
         <section id="recurso-interactivo" class="page-view section-container">
             <div class="section-header">
                 <h2>Explorador cronológico y comparador de corrientes</h2>
@@ -395,7 +387,41 @@
             </div>
         </section>
 
-        <!-- CONCLUSIONES -->
+        <!-- 6. CUESTIONARIO DE EVALUACIÓN (ANTES DE CONCLUSIONES) -->
+        <section id="cuestionario" class="page-view section-container">
+            <div class="section-header">
+                <span class="section-kicker">AUTOEVALUACIÓN INTERACTIVA DEL PROYECTO</span>
+                <h2>Cuestionario de comprobación histórica (1814 – 1848)</h2>
+                <p class="section-desc">
+                    Pon a prueba tus conocimientos sobre el Mundo Post-Napoleónico, la Revolución Industrial, las Utopías Sociales, el Romanticismo y el Nacionalismo. Marca una alternativa en cada pregunta para recibir retroalimentación inmediata.
+                </p>
+            </div>
+
+            <!-- BARRA DE ESTADO Y PUNTAJE -->
+            <div class="quiz-status-banner">
+                <div class="quiz-stats">
+                    <div class="quiz-stat-box">
+                        <span class="stat-label">RESPONDIDAS</span>
+                        <strong id="quizAnsweredCount">0 / 10</strong>
+                    </div>
+                    <div class="quiz-stat-box stat-correct">
+                        <span class="stat-label">ACIERTOS</span>
+                        <strong id="quizCorrectCount">0</strong>
+                    </div>
+                </div>
+                <button class="quiz-reset-btn" onclick="reiniciarCuestionario()">
+                    <i class="fa-solid fa-rotate-right"></i> Reiniciar cuestionario
+                </button>
+            </div>
+
+            <!-- LISTA DE LAS 10 PREGUNTAS -->
+            <div class="quiz-questions-list" id="quizContainer"></div>
+
+            <!-- TARJETA DE RESULTADO FINAL -->
+            <div class="quiz-final-card" id="quizFinalCard" style="display: none;"></div>
+        </section>
+
+        <!-- 7. CONCLUSIONES -->
         <section id="conclusiones" class="page-view section-container">
             <div class="section-header">
                 <h2>Conclusiones de la investigación</h2>
